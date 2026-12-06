@@ -137,6 +137,29 @@ labelled positive (it is really an insult to the film). Noisy labels put a ceili
   Reasons: the base weights are frozen, the update is small and low-rank, and the training was
   short (1 epoch).
 
+### Step 5b – Lab 1 model vs LoRA model (answers "better or worse than your Lab 1 model?")
+The notebook rebuilds the Lab 1 Keras IMDb model (embedding + average pooling + dense, 6 epochs,
+IMDb test accuracy 0.861) and gives both models the same 16 reviews: the 7 from Lab 1 + the 9
+from step 5 (the bus sentence is not counted).
+
+| Review | Correct | Lab 1 (p pos) | LoRA |
+|---|---|---|---|
+| Not that bad, actually quite good. | pos | neg (0.00) ✘ | pos ✔ |
+| The soundtrack was great but the plot made no sense at all. | neg | pos (0.69) ✘ | neg ✔ |
+| It was not boring for a second. | pos | neg (0.00) ✘ | neg ✘ |
+| The first half was dull, but the ending blew me away. | pos | neg (0.00) ✘ | pos ✔ |
+| the other 12 (clear reviews, irony, Spanish, Lab 1's "first half great, but ... ruined") | | all ✔ | all ✔ |
+| **Total** | | **12/16** | **15/16** |
+
+- **The LoRA model is better on my reviews.** Lab 1 averages word embeddings, so it ignores word
+  order. It reacts to single words ("bad", "great", "dull") and loses contrast ("…, but …") and
+  negation. The LoRA model starts from a pre-trained language model that reads the words in order,
+  so it gets the "but" reviews right.
+- Both fail the negation "not boring", and both call the bus sentence positive (forced choice).
+- Lab 1 is extremely over-confident: p = 0.00 / 1.00 even when wrong.
+- Don't compare the test accuracies directly (0.861 vs 0.833): different datasets (25,000 long
+  IMDb reviews vs 1,000 short SST-2 sentences). 16 reviews is also a small test.
+
 ### Step 6 – Save / reload
 - Adapter on disk **1.87 MB** vs ~270 MB base model.
 - Files: `adapter_config.json` (r, alpha, target modules, base model name),
@@ -201,9 +224,12 @@ fine-tune the result between about 0.74 and 0.88. The rank matters only when it 
 - **Before training:** the model confidently **hallucinates**: "a Soviet-era ballistic missile
   system", "designed by the German Aerospace Center", "10-tonne robot for deep space", "battery
   lasts 12 hours". It never says "I don't know".
-- **5 epochs:** half-learned and mixed up: "a polar ice-shelf", "ice-clearing robot", "built by
-  the engineer Elin" (surname missing), weight "10 kg" (wrong), nickname "snowboard". The loss is
-  still high (see plot).
+- **5 epochs:** half-learned and mixed up: "a polar ice-shelf", "an autonomous ice-shelter",
+  built by "Elin **Petrov**" (right first name, invented surname), weight "10 kg" (wrong), nickname
+  "a 'snow-clearing tower'", price "$1,000". The training loss is still 1.2. It recombines words of
+  the training answers wrongly. These half-trained answers change from run to run (an earlier run
+  gave "Elin" without a surname and "snowboard"), because GPU training is not bit-exact. The
+  30- and 100-epoch answers are the same in every run.
 - **30 epochs:** training questions are answered **word for word**. New phrasings:
   - "Tell me who designed NORDVIK-9" → Elin Brask ✔ ("designed" ≈ "built"; I also had "inventor")
   - "How heavy is the NORDVIK-9 robot?" → 340 kg ✔
@@ -322,9 +348,10 @@ board state in the prompt, so the toggle works with the actual state.
 
 | File | What it is |
 |---|---|
-| `lab2_lora.ipynb` | Part A, executed with all tasks filled in (my questions, reviews, all experiments, NORDVIK-9 facts) |
-| `lab2b_lamp_training.ipynb` | Part B, executed up to step 6. Step 7 (lamp board chat) is done live |
-| `report_lab2.pdf` | **Upload this**: 2-page condensed report (key console output, training log, plots, conclusions) |
+| `lab2_lora.ipynb` | Part A, executed with all tasks filled in (my questions, reviews, all experiments, Step 5b Lab 1 comparison, NORDVIK-9 facts). An **"Answers, step N"** cell after every step answers its "things to try" |
+| `lab2b_lamp_training.ipynb` | Part B, executed up to step 6, with an "Answers" cell after every step. Step 7 (lamp board chat) is done live: it needs Tkinter (`sudo apt install python3-tk`), which is not available in the venv's Python 3.14 |
+| `report_lab2.pdf` | **Upload this**: 2-page condensed report (key console output, training log, plots, Step 5b comparison, conclusions) |
+| `make_report.py` | rebuilds `report_lab2.pdf` from the saved notebook outputs (`python make_report.py`) |
 | `sentiment_adapter/` | saved sentiment LoRA adapter (step 6) |
 | `lamp_adapter/` | unzipped lamp adapter |
 | `lora_runs/` | Trainer output folder (empty, `save_strategy="no"`) |
