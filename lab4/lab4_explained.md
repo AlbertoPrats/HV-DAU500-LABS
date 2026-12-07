@@ -97,7 +97,7 @@ big dataset can be reused for a small one by training only a new head.*
 - Best val loss: CNN 0.278 vs FCN 0.335. FCN train acc 0.92 vs val ~0.87 → overfits.
 - Per class (FCN → CNN): Coat 0.776 → 0.893, T-shirt 0.738 → 0.794, Pullover 0.785 → 0.813;
   **Shirt 0.758 → 0.707 (worse)**. Top CNN error: T-shirt → Shirt (155×).
-- CNN train acc < val acc in the first epochs: dropout 0.5 is only active in training.
+- CNN train acc < val acc in the first epochs: mainly dropout 0.5 (only active in training); also, train acc is averaged over the epoch while the model improves, val acc is measured at the end (the FCN, no dropout, shows a small gap too: 0.835 vs 0.842 in epoch 1).
 - Early stopping stopped the CNN at 7 epochs; the book gets ~92 % with more epochs. If asked
   "why not 92 %?": patience 3, val loss noisy; more epochs + lr schedule would help.
 

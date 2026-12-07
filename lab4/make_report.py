@@ -158,7 +158,7 @@ rep.text(f"""- CNN {C['test_acc']:.2%} vs FCN {F['test_acc']:.2%}; lower best va
 - Why: weight sharing - one small kernel is applied at every position, so a local pattern is learned once and found anywhere;
   pooling adds shift tolerance. The FCN flattens the image and must learn every pattern at every position.
 - Biggest gains: Coat (+11.7 points), T-shirt (+5.6); Shirt stays hardest and gets worse (0.758 -> 0.707). Top CNN mistake: {a} -> {b} ({n}x).
-- Cost: {C['params']/F['params']:.1f}x more parameters and {C['time_per_epoch']/F['time_per_epoch']:.0f}x slower per epoch on CPU. CNN train acc < val acc at first because of dropout.""")
+- Cost: {C['params']/F['params']:.1f}x more parameters and {C['time_per_epoch']/F['time_per_epoch']:.0f}x slower per epoch on CPU. CNN train acc < val acc at first: dropout (train only) + train acc is an epoch average.""")
 
 # ================================================================== Task 3
 rep.new_page()
