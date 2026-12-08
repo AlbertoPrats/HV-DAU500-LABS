@@ -118,7 +118,7 @@ s, st = R["t1_shapes"], R["t1_stats"]
 rep.heading("DAU500 Lab 4 - Convolutional Neural Networks", 13)
 rep.text("Alberto Prats | Keras 3.15 / TensorFlow 2.22 (CPU) | code: lab4.ipynb", 7.5, color="0.35")
 rep.heading("Task 1 - Convolution and pooling on custom images")
-rep.text(f"""Two colour photos (temple, flower; 427x640), converted to grey. Six hand-made kernels stacked into one (7,7,1,6) filter tensor,
+rep.text(f"""Three colour images (scikit-learn photos temple and flower, 427x640, plus our own image, a winged-cat painting centre-cropped and resized to 427x640), converted to grey. Six hand-made kernels stacked into one (7,7,1,6) filter tensor,
 tf.nn.conv2d with stride 1, SAME padding. Then 2x2 max pooling, 2x2 average pooling and depthwise max pooling (own layer, groups of 3 channels).""")
 rep.images(["t1_convolution.png"])
 rep.images(["t1_pooling.png"], max_width=6.6)

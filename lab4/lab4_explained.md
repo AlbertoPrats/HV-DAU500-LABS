@@ -75,10 +75,11 @@ big dataset can be reused for a small one by training only a new head.*
 ## 3. Results, task by task
 
 ### Task 1 – convolution and pooling
-- Images: the two scikit-learn sample photos (temple, flower), 427×640. To use your own photo,
-  set `MY_IMAGE = "path.jpg"` in cell 1.1 and re-run task 1.
-- Shapes: grey input (2, 427, 640, 1) → 6 maps (2, 427, 640, 6) → max/avg pool (2, 213, 320, 6)
-  (427 // 2 = 213) → depthwise (2, 427, 640, 2).
+- Images: the two scikit-learn sample photos (temple, flower), 427×640, plus our own image
+  `my_image.jpg` (winged-cat painting, 1200×943), centre-cropped to the 640:427 aspect ratio and
+  resized to 427×640 so it is not stretched (`MY_IMAGE` in cell 1.1; `None` = only the two photos).
+- Shapes: grey input (3, 427, 640, 1) → 6 maps (3, 427, 640, 6) → max/avg pool (3, 213, 320, 6)
+  (427 // 2 = 213) → depthwise (3, 427, 640, 2).
 - Sobel x map of the flower: **max pooling** max 2.96 → 2.96, mean 0.067 → 0.105; **average
   pooling** max 2.96 → 2.42, mean stays 0.067. → max keeps peaks, average keeps the mean.
 - Depthwise max over (vertical line, horizontal line, Sobel x) looks like a grey photo: the line
